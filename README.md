@@ -9,7 +9,7 @@ I used SQL Server to query the cleaned dataset and answer eight business questio
 
 ## 📊 Key Metrics at a Glance
 
-| Total Admissions | Avg. Length of Stay | Average Billing per Patient | Total Billing | Cost per Day |
+| Total Admissions | Avg. Length of Stay | Average Billing per Admission Record | Total Billing | Cost per Day |
 |:---:|:---:|:---:|:---:|:---:|
 | *49,999* | *15.50* | *$25,605.65* | *$1.28bn* | *$1,651.95* |
 
@@ -106,7 +106,8 @@ Two additional columns were created during data preparation to support more deta
 | Original Columns | 15 |
 | Final Columns | 17 |
 | Records Removed | 5,501 |
-| Date Range | 1 to 30 days |
+| Length of Stay | 1 to 30 days |
+| Admission Date Range | May 2019 to May 2024 |
 | Number of Hospitals | 38,079 |
 | Number of Medical Conditions | 6 |
 | Total Billing Amount | 1.28bn |
@@ -120,7 +121,7 @@ Data quality checks and preparation were carried out in Microsoft Excel before t
 * Data consistency: Reviewed key fields, including patient demographics, admission and discharge dates, billing amounts, and medical information.
 * Derived variables: Created two additional analytical columns, Length of Stay and Age Group, increasing the dataset from 15 to 17 columns.
 
-After removing duplicate records, the prepared dataset contained 50,000 records and 17 columns. It was subsequently used for SQL analysis and Power BI dashboard development.
+After removing duplicate records, the prepared dataset contained 49,999 records and 17 columns. It was subsequently used for SQL analysis and Power BI dashboard development.
 
 ## 3. Methodology
 
@@ -489,26 +490,23 @@ DIVIDE([Total Billed],
 DIVIDE(CALCULATE([Total Admissions],
     'Pjt (health)'[Test Results] = "Abnormal"), [Total Admissions])
 
-On the Details page, these appear as Total Patients, Average Length of Stay, Average Billing per Patient, and Total Billing. Total Patients counts patient records (admissions), because the data has no patient ID.
+On the Details page, these appear as Total Admission Records, Average Length of Stay, Average Billing per Admission Record, and Total Billing. Total Patients counts patient records (admissions), because the data has no patient ID.
 
 ## 6. Dashboard and Analysis
 
-
 ### Overview Page 
-<img width="584" height="339" alt="Health Overview Dashboard (2)" src="https://github.com/user-attachments/assets/e66862e6-af3e-441f-9b8d-896439a7512f" />
-
+<img width="581" height="341" alt="Updated Health Overview Dashboard" src="https://github.com/user-attachments/assets/84789f78-ad39-42f0-83a0-1154b2875645" />
 
 ### Details Page
-<img width="505" height="338" alt="Health Details Dashboard" src="https://github.com/user-attachments/assets/56f87f50-1850-408f-b28f-12d4b5cbb4d9" />
+<img width="507" height="338" alt="Updated Heallth Details Page" src="https://github.com/user-attachments/assets/690e8ba1-9c5c-4835-98a5-856d5052e4c4" />
 
 
-
-The dashboard has two pages. A dark navy sidebar holds the logo and page navigation, and slicers sit in the header band so every visual can be filtered.
+The dashboard has two pages. A dark navy sidebar holds the logo and page navigation, and slicers sit in the header band so users can filter the dashboard visuals interactively
 
 Page 1: Overview
 
 	•	KPI cards: total admissions, average stay, average bill, total billed, cost per day, and percent abnormal results
-	•	Admissions trend by month
+	•	Top 10 Admissions by month
 	•	Heatmap of admissions by month and year
 	•	Admissions by age group
 	•	Test results split
@@ -525,7 +523,7 @@ Page 2: Details
 	•	Billing by medical condition (table)
 	•	Average stay per admission type
 	•	Average billing by age group
-	•	Slicers: Year, Gender, Admission Type, and Insurance Provider
+	•	Slicers: Test Results, Medical Condition, Year, Gender, Admission Type, and Insurance Provider
 
 
 | Question | Finding |
@@ -550,7 +548,7 @@ These are suggestions drawn from the patterns above, not proven causes.
 
 ## 8. Limitations
 
-•	The dataset appears to be synthetic. The near-even spread across conditions, insurers, admission types, and age groups, and the very large number of distinct names, doctors, and hospitals, are typical of generated data. The findings describe this dataset and should not be generalised to real hospitals.
+•	The dataset appears to be synthetic. The near-even spread across conditions, insurers, admission types, and age groups, and the very large number of distinct names, doctors, and hospitals are typical of generated data. The findings describe this dataset and should not be generalised to real hospitals.
 	•	Differences between groups are small, so they should not be over-interpreted.
 	•	Total Patients counts patient records (admissions). The data has no patient ID, so unique patients cannot be counted reliably.
 	•	Hospital names are mostly unique, so the top 10 hospitals table shows the largest individual hospital totals, not a stable ranking.
